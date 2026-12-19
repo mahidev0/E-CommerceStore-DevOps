@@ -93,7 +93,7 @@ const OrderSchema = new mongoose.Schema({
 });
 
 // Generate order number before saving
-OrderSchema.pre('save', async function(next) {
+OrderSchema.pre('validate', async function(next) {
   if (this.isNew) {
     const count = await mongoose.model('Order').countDocuments();
     this.orderNumber = `ORD-${Date.now()}-${String(count + 1).padStart(4, '0')}`;
@@ -102,7 +102,7 @@ OrderSchema.pre('save', async function(next) {
 });
 
 // Calculate totals before saving
-OrderSchema.pre('save', function(next) {
+OrderSchema.pre('validate', function(next) {
   // Calculate item totals
   this.items.forEach(item => {
     item.total = item.price * item.quantity;
